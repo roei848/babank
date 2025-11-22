@@ -1,7 +1,9 @@
 import { useState, useContext } from "react";
 import { Alert } from "react-native";
+
 import AuthContent from "../components/auth/AuthContent.js";
 import LoadingOverlay from "../components/ui/LandingOverlay.js";
+import ScreenBackground from "../components/ui/ScreenBackground";
 import { createUser } from "../api/auth.js";
 import { AuthContext } from "../store/auth-context.js";
 
@@ -33,7 +35,11 @@ function SignupScreen() {
     return <LoadingOverlay message="יצירת משתמש..." />;
   }
 
-  return <AuthContent onAuthenticate={signupHandler} />;
+  return (
+    <ScreenBackground>
+      <AuthContent onAuthenticate={signupHandler} />
+    </ScreenBackground>
+  );
 }
 
 export default SignupScreen;

@@ -1,39 +1,64 @@
 import { useLayoutEffect } from "react";
 import { View, Text, StyleSheet, ScrollView } from "react-native";
 
+import ScreenBackground from "../components/ui/ScreenBackground";
 import IncomesSection from "../components/reports/IncomesSection";
 import ExpensesSection from "../components/reports/ExpensesSection";
 import AccountsSection from "../components/reports/AccountsSection";
+import { Colors } from "../constants/style";
 import { formatFirestoreDate } from "../utils/helper";
 
 const ReportDetailsScreen = ({ route, navigation }) => {
   const { currReport, prevReport } = route.params;
-  const accountsGrowth = currReport && prevReport ? currReport.totalAccounts - prevReport.totalAccounts : currReport.totalAccounts;
+  const accountsGrowth =
+    currReport && prevReport
+      ? currReport.totalAccounts - prevReport.totalAccounts
+      : currReport.totalAccounts;
 
   useLayoutEffect(() => {
     if (currReport?.title) {
       navigation.setOptions({
-        title: currReport.title, 
+        headerTitle: () => (
+          <Text
+            style={{
+              fontSize: 20,
+              fontWeight: "700",
+              textAlign: "right",
+              width: "100%",
+              writingDirection: "rtl",
+              color: "#000",
+            }}
+          >
+            {currReport.title}
+          </Text>
+        ),
       });
     }
   }, [navigation, currReport]);
 
   return (
-    <ScrollView
-      style={styles.container}
-      contentContainerStyle={styles.content}
-      showsVerticalScrollIndicator={false}
-    >
-      <View style={styles.header}>
-        <Text style={styles.subtitle}>{currReport.month}</Text>
-        <Text style={styles.subtitle}>
-          {formatFirestoreDate(currReport.date)}
-        </Text>
-      </View>
-      <AccountsSection currAccounts={currReport.accounts} prevAccounts={prevReport?.accounts || null} totalAccounts={currReport.totalAccounts} accountsGrowth={accountsGrowth} />
-      <IncomesSection incomes={currReport.incomes} />
-      <ExpensesSection expenses={currReport.expenses} />
-    </ScrollView>
+    <ScreenBackground>
+      <ScrollView
+        style={styles.container}
+        contentContainerStyle={styles.content}
+        showsVerticalScrollIndicator={false}
+      >
+        <View style={styles.header}>
+          <Text style={styles.subtitle}>{currReport.month}</Text>
+          <Text style={styles.subtitle}>
+            {formatFirestoreDate(currReport.date)}
+          </Text>
+        </View>
+        <AccountsSection
+          currAccounts={currReport.accounts}
+          prevAccounts={prevReport?.accounts || null}
+          totalAccounts={currReport.totalAccounts}
+          accountsGrowth={accountsGrowth}
+        />
+        <IncomesSection incomes={currReport.incomes} />
+        <ExpensesSection expenses={currReport.expenses} />
+      </ScrollView>
+    </ScreenBackground>
   );
 };
 
@@ -42,7 +67,6 @@ export default ReportDetailsScreen;
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: "#fff",
   },
   content: {
     justifyContent: "flex-start",
@@ -57,7 +81,7 @@ const styles = StyleSheet.create({
   subtitle: {
     fontSize: 16,
     fontWeight: "bold",
-    color: "#333",
+    color: Colors.primary800,
     marginBottom: 16,
     textAlign: "center",
   },

@@ -3,6 +3,7 @@ import { View, Text, StyleSheet } from "react-native";
 
 import LastReport from "../components/reports/LastReport";
 import LoadingOverlay from "../components/ui/LandingOverlay";
+import ScreenBackground from "../components/ui/ScreenBackground";
 import { Colors } from "../constants/style";
 import { useReports } from "../store/report-context";
 import Button from "../components/ui/Button";
@@ -13,7 +14,7 @@ const HomeScreen = ({ navigation }) => {
   const previous = reports && reports.length > 1 ? reports[1] : null;
 
   if (loading) {
-    return <LoadingOverlay message="טוען דו&quot;ח האחרון..." />;
+    return <LoadingOverlay message='טוען דו"ח האחרון...' />;
   }
 
   // return (
@@ -23,13 +24,15 @@ const HomeScreen = ({ navigation }) => {
   // );
 
   return (
-    <View style={styles.container}>
-      {current ? (
-        <LastReport currReport={current} prevReport={previous} />
-      ) : (
-        <Text style={styles.noReportText}>אין דו\"חות מוכנים עדיין</Text>
-      )}
-    </View>
+    <ScreenBackground>
+      <View style={styles.container}>
+        {current ? (
+          <LastReport currReport={current} prevReport={previous} />
+        ) : (
+          <Text style={styles.noReportText}>אין דו\"חות מוכנים עדיין</Text>
+        )}
+      </View>
+    </ScreenBackground>
   );
 };
 
@@ -38,7 +41,6 @@ export default HomeScreen;
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: Colors.background || "#fff",
     padding: 16,
     justifyContent: "center",
     alignItems: "center",

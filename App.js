@@ -22,14 +22,13 @@ import { AuthContext } from "./store/auth-context";
 
 import LoginScreen from "./screens/LoginScreen";
 import SignUpScreen from "./screens/SignUpScreen";
-import ReportDetailsScreen from "./screens/ReportDetailsScreen";
 import TabNavigator from "./navigation/TabNavigator";
+import ReportDetailsScreen from "./screens/ReportDetailsScreen";
 import AddJsonReportScreen from "./screens/AddJsonReportScreen";
 
 // Enable RTL (only once)
 I18nManager.allowRTL(true);
 I18nManager.forceRTL(true);
-
 
 const Stack = createNativeStackNavigator();
 
@@ -46,13 +45,15 @@ function AuthStack() {
         component={LoginScreen}
         options={{
           headerTitle: () => (
-            <Text style={{
-              fontSize: 20,
-              fontWeight: "700",
-              textAlign: "right",
-              width: "100%",
-              writingDirection: "rtl",
-            }}>
+            <Text
+              style={{
+                fontSize: 20,
+                fontWeight: "700",
+                textAlign: "right",
+                width: "100%",
+                writingDirection: "rtl",
+              }}
+            >
               כניסה
             </Text>
           ),
@@ -64,13 +65,15 @@ function AuthStack() {
         component={SignUpScreen}
         options={{
           headerTitle: () => (
-            <Text style={{
-              fontSize: 20,
-              fontWeight: "700",
-              textAlign: "right",
-              width: "100%",
-              writingDirection: "rtl",
-            }}>
+            <Text
+              style={{
+                fontSize: 20,
+                fontWeight: "700",
+                textAlign: "right",
+                width: "100%",
+                writingDirection: "rtl",
+              }}
+            >
               יצירת חשבון
             </Text>
           ),
@@ -79,7 +82,6 @@ function AuthStack() {
     </Stack.Navigator>
   );
 }
-
 
 // ----- Authenticated stack -----
 function AuthenticatedStack() {

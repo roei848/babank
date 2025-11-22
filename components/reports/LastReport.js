@@ -5,6 +5,7 @@ import Title from "../ui/Title";
 import PieChart from "../charts/PieChart";
 import FlatButton from "../ui/FlatButton";
 import IncomeExpensesCard from "./IncomeExpensesCard";
+import { Colors } from "../../constants/style";
 import { formatFirestoreDate } from "../../utils/helper";
 
 const LastReport = ({ currReport, prevReport }) => {
@@ -52,7 +53,6 @@ export default LastReport;
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: "#fff",
   },
 
   content: {
@@ -63,12 +63,13 @@ const styles = StyleSheet.create({
   subtitle: {
     fontSize: 16,
     fontWeight: "bold",
-    color: "#333",
+    color: Colors.primary800,
     marginBottom: 16,
     textAlign: "center",
   },
   linkButton: {
     textDecorationLine: "underline",
     textAlign: "flex-start",
+    color: Colors.primary800,
   },
 });

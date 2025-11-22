@@ -1,17 +1,17 @@
 import { View, Text, StyleSheet } from "react-native";
-import { Ionicons } from "@expo/vector-icons";
 import { Colors } from "../../constants/style";
+import MaterialIcons from '@expo/vector-icons/MaterialIcons';
 
 const SectionTitle = ({ title, icon }) => {
   return (
     <View style={styles.container}>
-      <Ionicons
+      <Text style={styles.title}>{title}</Text>
+      <MaterialIcons
         name={icon}
         size={20}
         color={Colors.primary800}
         style={styles.icon}
       />
-      <Text style={styles.title}>{title}</Text>
     </View>
   );
 };
@@ -22,6 +22,7 @@ const styles = StyleSheet.create({
   container: {
     flexDirection: "row",
     alignItems: "center",
+    justifyContent: "space-between",
     backgroundColor: Colors.primary100,
     paddingVertical: 10,
     paddingHorizontal: 14,

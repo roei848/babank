@@ -8,6 +8,7 @@ import {
 } from "react-native";
 
 import Report, { LocationEnum } from "../models/Report";
+import ScreenBackground from "../components/ui/ScreenBackground";
 import IncomesSection from "../components/addReportForm/IncomesSection";
 import ExpensesSection from "../components/addReportForm/ExpensesSection";
 import AccountsSection from "../components/addReportForm/AccountsSection";
@@ -153,9 +154,9 @@ export default function AddReportScreen({ navigation }) {
       );
       await addReport(report);
       navigation.navigate("TabNavigator", { screen: "Home" });
-      alert("דו\"ח נשמר בהצלחה!");
+      alert('דו"ח נשמר בהצלחה!');
     } catch (error) {
-      alert("שגיאה בשמירת הדו\"ח: " + error.message);
+      alert('שגיאה בשמירת הדו"ח: ' + error.message);
     } finally {
       setIsSaving(false);
     }
@@ -163,74 +164,75 @@ export default function AddReportScreen({ navigation }) {
 
   // ────────── Render ──────────
   return (
-    <ScrollView style={styles.container}>
-      <GeneralInfoSection
-        expanded={expanded.general}
-        onToggle={() => toggle("general")}
-        title={title}
-        month={month}
-        onChangeTitle={setTitle}
-        onChangeMonth={setMonth}
-        invalidTitle={invalidFields.title}
-        invalidMonth={invalidFields.month}
-      />
+    <ScreenBackground>
+      <ScrollView style={styles.container}>
+        <GeneralInfoSection
+          expanded={expanded.general}
+          onToggle={() => toggle("general")}
+          title={title}
+          month={month}
+          onChangeTitle={setTitle}
+          onChangeMonth={setMonth}
+          invalidTitle={invalidFields.title}
+          invalidMonth={invalidFields.month}
+        />
 
-      <IncomesSection
-        expanded={expanded.incomes}
-        onToggle={() => toggle("incomes")}
-        incomes={incomes}
-        onAdd={handleAddIncome}
-        onChange={(index, key, value) =>
-          updateListItem(incomes, setIncomes, index, key, value)
-        }
-        onRemove={(index) => removeListItem(incomes, setIncomes, index)}
-        invalidItems={invalidFields.incomes}
-      />
+        <IncomesSection
+          expanded={expanded.incomes}
+          onToggle={() => toggle("incomes")}
+          incomes={incomes}
+          onAdd={handleAddIncome}
+          onChange={(index, key, value) =>
+            updateListItem(incomes, setIncomes, index, key, value)
+          }
+          onRemove={(index) => removeListItem(incomes, setIncomes, index)}
+          invalidItems={invalidFields.incomes}
+        />
 
-      <ExpensesSection
-        expanded={expanded.expenses}
-        onToggle={() => toggle("expenses")}
-        expenses={expenses}
-        onAdd={handleAddExpense}
-        onChange={(index, key, value) =>
-          updateListItem(expenses, setExpenses, index, key, value)
-        }
-        onRemove={(index) => removeListItem(expenses, setExpenses, index)}
-        onChangeMajor={handleChangeMajor}
-        onAddMajor={handleAddMajor}
-        onRemoveMajor={handleRemoveMajor}
-        invalidItems={invalidFields.expenses}
-      />
+        <ExpensesSection
+          expanded={expanded.expenses}
+          onToggle={() => toggle("expenses")}
+          expenses={expenses}
+          onAdd={handleAddExpense}
+          onChange={(index, key, value) =>
+            updateListItem(expenses, setExpenses, index, key, value)
+          }
+          onRemove={(index) => removeListItem(expenses, setExpenses, index)}
+          onChangeMajor={handleChangeMajor}
+          onAddMajor={handleAddMajor}
+          onRemoveMajor={handleRemoveMajor}
+          invalidItems={invalidFields.expenses}
+        />
 
-      <AccountsSection
-        expanded={expanded.accounts}
-        onToggle={() => toggle("accounts")}
-        accounts={accounts}
-        onAdd={handleAddAccount}
-        onChange={(index, key, value) =>
-          updateListItem(accounts, setAccounts, index, key, value)
-        }
-        onRemove={(index) => removeListItem(accounts, setAccounts, index)}
-        invalidItems={invalidFields.accounts}
-      />
+        <AccountsSection
+          expanded={expanded.accounts}
+          onToggle={() => toggle("accounts")}
+          accounts={accounts}
+          onAdd={handleAddAccount}
+          onChange={(index, key, value) =>
+            updateListItem(accounts, setAccounts, index, key, value)
+          }
+          onRemove={(index) => removeListItem(accounts, setAccounts, index)}
+          invalidItems={invalidFields.accounts}
+        />
 
-      <TouchableOpacity
-        style={styles.saveButton}
-        onPress={handleSave}
-        disabled={isSaving}
-      >
-        <Text style={styles.saveButtonText}>
-          {isSaving ? "שומר..." : "שמירת דו\"ח"}
-        </Text>
-      </TouchableOpacity>
-    </ScrollView>
+        <TouchableOpacity
+          style={styles.saveButton}
+          onPress={handleSave}
+          disabled={isSaving}
+        >
+          <Text style={styles.saveButtonText}>
+            {isSaving ? "שומר..." : 'שמירת דו"ח'}
+          </Text>
+        </TouchableOpacity>
+      </ScrollView>
+    </ScreenBackground>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: Colors.background,
     padding: 16,
   },
   saveButton: {
@@ -241,7 +243,7 @@ const styles = StyleSheet.create({
     marginVertical: 20,
   },
   saveButtonText: {
-    color: "white",
+    color: Colors.surface,
     fontWeight: "600",
     fontSize: 16,
   },

@@ -12,7 +12,7 @@ const AccountsSection = ({
 }) => {
   return (
     <View style={styles.container}>
-      <SectionTitle title="חשבונות" icon="wallet" />
+      <SectionTitle title="חשבונות" icon="account-balance" />
       <PieChart
         title="Total Accounts"
         total={totalAccounts}

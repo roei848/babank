@@ -1,9 +1,11 @@
 import { useContext, useState } from "react";
 import { Alert } from "react-native";
-import { login } from "../api/auth";
-import { AuthContext } from "../store/auth-context";
+
 import AuthContent from "../components/auth/AuthContent";
 import LoadingOverlay from "../components/ui/LandingOverlay";
+import ScreenBackground from "../components/ui/ScreenBackground";
+import { login } from "../api/auth";
+import { AuthContext } from "../store/auth-context";
 
 function LoginScreen() {
   const [isAuthenticating, setIsAuthenticating] = useState(false);
@@ -23,7 +25,10 @@ function LoginScreen() {
       authCtx.authenticate(token);
     } catch (error) {
       console.error("Login error:", error);
-      Alert.alert("כניסה נכשלה", "אנא ודאו את הפרטים שלכם או נסו שנית מאוחר יותר.");
+      Alert.alert(
+        "כניסה נכשלה",
+        "אנא ודאו את הפרטים שלכם או נסו שנית מאוחר יותר."
+      );
       setIsAuthenticating(false);
     }
   }
@@ -32,7 +37,11 @@ function LoginScreen() {
     return <LoadingOverlay message="נכנס למערכת..." />;
   }
 
-  return <AuthContent isLogin onAuthenticate={loginHandler} />;
+  return (
+    <ScreenBackground>
+      <AuthContent isLogin onAuthenticate={loginHandler} />
+    </ScreenBackground>
+  );
 }
 
 export default LoginScreen;
