@@ -19,18 +19,19 @@ const ReportDetailsScreen = ({ route, navigation }) => {
     if (currReport?.title) {
       navigation.setOptions({
         headerTitle: () => (
-          <Text
-            style={{
-              fontSize: 20,
-              fontWeight: "700",
-              textAlign: "right",
-              width: "100%",
-              writingDirection: "rtl",
-              color: "#000",
-            }}
-          >
-            {currReport.title}
-          </Text>
+          <View style={{ flex: 1, padding: 0 }}>
+            <Text
+              style={{
+                fontSize: 18,
+                fontWeight: "700",
+                textAlign: "right",
+                writingDirection: "rtl",
+                color: "#000"
+              }}
+            >
+              {currReport.title}
+            </Text>
+          </View>
         ),
       });
     }

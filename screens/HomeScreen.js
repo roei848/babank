@@ -6,9 +6,9 @@ import LoadingOverlay from "../components/ui/LandingOverlay";
 import ScreenBackground from "../components/ui/ScreenBackground";
 import { Colors } from "../constants/style";
 import { useReports } from "../store/report-context";
-import Button from "../components/ui/Button";
+// import Button from "../components/ui/Button";
 
-const HomeScreen = ({ navigation }) => {
+const HomeScreen = () => {
   const { reports, loading } = useReports();
   const current = reports && reports.length > 0 ? reports[0] : null;
   const previous = reports && reports.length > 1 ? reports[1] : null;
@@ -41,7 +41,7 @@ export default HomeScreen;
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    padding: 16,
+    paddingHorizontal: 16,
     justifyContent: "center",
     alignItems: "center",
   },

@@ -9,11 +9,12 @@ if (global.ErrorUtils) {
   });
 }
 
-import { useContext } from "react";
+import React, { useContext } from "react";
 import { I18nManager, Text } from "react-native";
 import { StatusBar } from "expo-status-bar";
 import { NavigationContainer } from "@react-navigation/native";
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
+import { SafeAreaView } from "react-native-safe-area-context";
 
 import ReportsProvider from "./store/report-context";
 import AuthContextProvider from "./store/auth-context";
@@ -119,12 +120,12 @@ function Navigation() {
 export default function App() {
   return (
     <ErrorBoundary>
-      <>
+      <SafeAreaView style={{ flex: 1 }}>
         <StatusBar style="auto" />
         <AuthContextProvider>
           <Navigation />
         </AuthContextProvider>
-      </>
+      </SafeAreaView>
     </ErrorBoundary>
   );
 }
