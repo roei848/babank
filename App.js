@@ -118,7 +118,7 @@ function Navigation() {
 }
 
 export default function App() {
-  return (
+  return ( 
     <ErrorBoundary>
       <SafeAreaView style={{ flex: 1 }}>
         <StatusBar style="auto" />

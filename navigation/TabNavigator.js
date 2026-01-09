@@ -3,6 +3,7 @@ import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
 import { Ionicons } from "@expo/vector-icons";
 import HomeScreen from "../screens/HomeScreen";
 import HistoryReportsScreen from "../screens/HistoryReportsScreen";
+import CheckListScreen from "../screens/CheckListScreen";
 import AddReportScreen from "../screens/AddReportScreen";
 import LogoutScreen from "../screens/LogoutScreen";
 import { Colors } from "../constants/style";
@@ -27,7 +28,7 @@ const TabNavigator = () => {
         },
         headerTintColor: Colors.primary800,
         swipeEnabled: false,
-        tabBarHideOnKeyboard: true
+        tabBarHideOnKeyboard: true,
       })}
     >
       <Tab.Screen
@@ -55,9 +56,19 @@ const TabNavigator = () => {
         name="AddReport"
         component={AddReportScreen}
         options={{
-          title: "הוספת דו\"ח",
+          title: 'הוספת דו"ח',
           tabBarIcon: ({ color, size }) => (
             <Ionicons name="add-circle" size={size} color={color} />
+          ),
+        }}
+      />
+      <Tab.Screen
+        name="CheckList"
+        component={CheckListScreen}
+        options={{
+          title: "צריך לבדוק",
+          tabBarIcon: ({ color, size }) => (
+            <Ionicons name="checkmark-done-outline" size={size} color={color} />
           ),
         }}
       />
